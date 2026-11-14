@@ -1,0 +1,44 @@
+{
+  "name": "wp-playwright-regression",
+  "version": "1.0.0",
+  "description": "Config-driven Playwright regression suite for WordPress: page health, accessibility, block editor validity, and a content-integrity check for plugin, theme and core updates.",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=smoke --project=smoke-mobile",
+    "test:a11y": "playwright test --project=a11y",
+    "test:editor": "playwright test --project=editor",
+    "baseline": "cross-env REGRESSION_MODE=baseline playwright test --project=integrity",
+    "verify": "cross-env REGRESSION_MODE=verify playwright test --project=integrity",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "demo:update": "node demo/apply-update.mjs",
+    "demo:reset": "node demo/apply-update.mjs --revert",
+    "demo:setup": "bash demo/local-site.sh setup",
+    "demo:start": "bash demo/local-site.sh start",
+    "demo:stop": "bash demo/local-site.sh stop"
+  },
+  "keywords": [
+    "wordpress",
+    "playwright",
+    "regression-testing",
+    "gutenberg",
+    "accessibility",
+    "qa"
+  ],
+  "author": "Ryan Sigg",
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.6",
+    "@wordpress/block-serialization-default-parser": "^6.1.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "playwright-core": "^1.63.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
